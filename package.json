@@ -40,6 +40,10 @@
     "node": ">=24"
   },
   "dependencies": {
+    "@ai-sdk/anthropic": "^4.0.115",
+    "@ai-sdk/google": "^4.0.133",
+    "@ai-sdk/openai": "^4.0.130",
+    "@ai-sdk/react": "^4.0.196",
     "@hookform/resolvers": "^7.0.5",
     "@prisma/adapter-pg": "^7.10.0",
     "@prisma/client": "^7.10.0",
@@ -47,6 +51,7 @@
     "@trpc/client": "^11.19.0",
     "@trpc/server": "^11.19.0",
     "@trpc/tanstack-react-query": "^11.19.0",
+    "ai": "^7.1.1",
     "better-auth": "^1.7.18",
     "class-variance-authority": "^0.7.1",
     "client-only": "^0.0.1",

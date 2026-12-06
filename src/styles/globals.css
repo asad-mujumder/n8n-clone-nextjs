@@ -137,15 +137,11 @@
     @apply bg-background text-foreground;
   }
   button:not(:disabled),
-  [role='button']:not(:disabled) {
+  [role='button']:not([disabled]):not([aria-disabled='true']) {
     cursor: pointer;
   }
   html {
     @apply font-sans;
-  }
-  button:not([disabled]),
-  [role='button']:not([disabled]) {
-    cursor: pointer;
   }
 }
 

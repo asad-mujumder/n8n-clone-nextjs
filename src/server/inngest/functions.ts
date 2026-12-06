@@ -1,5 +1,7 @@
 import { inngest } from './client';
 import prisma from '../clients/prisma';
+import { generateText } from 'ai';
+import { google } from '@ai-sdk/google';
 
 export const createWorkflow = inngest.createFunction(
   {
@@ -22,5 +24,22 @@ export const createWorkflow = inngest.createFunction(
         data: { name: event.data.name },
       });
     });
+  }
+);
+
+export const testAi = inngest.createFunction(
+  {
+    id: 'test-ai-func',
+    triggers: { event: 'ai/test.response' },
+    retries: 2,
+  },
+  async ({ event, step }) => {
+    await step.sleep('fetching-data', '5s');
+    const { steps } = await step.ai.wrap('test-ai-response', generateText, {
+      model: google('gemini-3.5-flash-lite'),
+      system: 'You are a helpful assistant.',
+      prompt: 'Capital of Bangladesh?',
+    });
+    return { steps };
   }
 );
