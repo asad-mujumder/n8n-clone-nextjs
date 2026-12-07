@@ -4,9 +4,12 @@ import { useRouter } from 'next/navigation';
 import { signOut } from '@/lib/auth-client';
 import { Button } from '../ui/button';
 import { toast } from 'sonner';
+import { useQueryClient } from '@tanstack/react-query';
 
 const LogoutBtn = () => {
   const router = useRouter();
+  const queryClient = useQueryClient();
+
   return (
     <Button
       type="button"
@@ -15,6 +18,7 @@ const LogoutBtn = () => {
         await signOut({
           fetchOptions: {
             onSuccess: () => {
+              queryClient.clear();
               router.replace('/login');
               router.refresh();
             },
