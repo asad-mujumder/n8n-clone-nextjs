@@ -7,6 +7,15 @@ const nextConfig: NextConfig = {
   turbopack: {
     resolveExtensions: ['.ts', '.tsx', '.js', '.jsx', '.json'],
   },
+  async redirects() {
+    return [
+      {
+        source: '/',
+        destination: '/workflows',
+        permanent: process.env.NODE_ENV === 'production' ? true : false,
+      },
+    ];
+  },
 };
 
 export default withSentryConfig(nextConfig, {
