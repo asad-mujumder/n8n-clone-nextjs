@@ -26,9 +26,11 @@ import type { LoginInputValues, LoginOutputValues } from '../schema';
 import Link from 'next/link';
 import SocialButtons from './social-buttons';
 import { signIn } from '@/lib/auth-client';
+import { useQueryClient } from '@tanstack/react-query';
 
 const LoginForm = () => {
   const router = useRouter();
+  const queryClient = useQueryClient();
 
   const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
 
@@ -54,7 +56,8 @@ const LoginForm = () => {
         onSuccess: () => {
           toast.success('Logged in successfully', { position: 'top-center' });
           setIsSubmitting(false);
-          router.replace('/');
+          queryClient.clear();
+          router.replace('/workflows');
           router.refresh();
         },
         onError(context) {

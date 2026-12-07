@@ -2,7 +2,9 @@ import 'server-only';
 
 import { betterAuth } from 'better-auth';
 import { prismaAdapter } from 'better-auth/adapters/prisma';
+import { polar, checkout, portal } from '@polar-sh/better-auth';
 import prisma from '@/server/clients/prisma';
+import { polarClient } from '../payment/polar';
 
 export const auth = betterAuth({
   database: prismaAdapter(prisma, { provider: 'postgresql' }),
@@ -56,6 +58,25 @@ export const auth = betterAuth({
       joins: true,
     },
   },
+  plugins: [
+    polar({
+      client: polarClient,
+      createCustomerOnSignUp: true,
+      use: [
+        checkout({
+          products: [
+            {
+              productId: process.env.POLAR_PRODUCT_ID_PRO!, // ID of Product from Polar Dashboard
+              slug: 'pro', // Custom slug used in the checkout URL, e.g. /checkout/pro
+            },
+          ],
+          successUrl: '/workflows', // "/success?checkout_id={CHECKOUT_ID}"
+          authenticatedUsersOnly: true,
+        }),
+        portal(),
+      ],
+    }),
+  ],
 });
 
 export type Auth = typeof auth;

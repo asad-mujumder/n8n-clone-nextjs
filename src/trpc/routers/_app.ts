@@ -1,9 +1,16 @@
 import { inngest } from '@/server/inngest/client';
-import { createTRPCRouter, protectedProcedure } from '../init';
+import {
+  createTRPCRouter,
+  premiumProcedure,
+  protectedProcedure,
+} from '../init';
 import prisma from '@/server/clients/prisma';
 import * as Sentry from '@sentry/nextjs';
 
 export const appRouter = createTRPCRouter({
+  testPolarPremium: premiumProcedure.mutation(() => {
+    return { success: true, message: 'Premium User' };
+  }),
   testAi: protectedProcedure.mutation(async () => {
     // const { text } = await generateText({
     //   model: google('gemini-3.5-flash-lite'),

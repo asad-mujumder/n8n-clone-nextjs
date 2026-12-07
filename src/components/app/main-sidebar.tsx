@@ -1,6 +1,7 @@
 'use client';
 
 import { useRouter, usePathname } from 'next/navigation';
+import { useQueryClient } from '@tanstack/react-query';
 import {
   FolderOpenIcon,
   KeyIcon,
@@ -26,8 +27,9 @@ import Link from 'next/link';
 import { Button } from '../ui/button';
 import Image from 'next/image';
 import { useMediaQuery } from '@/hooks/use-media-query';
-import { signOut } from '@/lib/auth-client';
+import { checkout, customer, signOut } from '@/lib/auth-client';
 import { toast } from 'sonner';
+import { useHasActiveSubscription } from '@/hooks/use-subscription';
 
 const menuItems = [
   {
@@ -55,6 +57,9 @@ const menuItems = [
 const MainSidebar = () => {
   const router = useRouter();
   const pathname = usePathname();
+  const queryClient = useQueryClient();
+  const { hasActiveSubscription, isSubscriptionLoading } =
+    useHasActiveSubscription();
   const { open, toggleSidebar } = useSidebar();
   const isSmallScreen = useMediaQuery('(max-width: 767px)');
   console.log(isSmallScreen);
@@ -119,21 +124,23 @@ const MainSidebar = () => {
       </SidebarContent>
       <SidebarFooter>
         <SidebarMenu>
-          <SidebarMenuItem>
-            <SidebarMenuButton
-              tooltip="Upgrade to Pro"
-              className="h-10 gap-x-4 px-4"
-              onClick={() => {}}
-            >
-              <StarIcon size={16} />
-              <span>Upgrade to Pro</span>
-            </SidebarMenuButton>
-          </SidebarMenuItem>
+          {!hasActiveSubscription && !isSubscriptionLoading && (
+            <SidebarMenuItem>
+              <SidebarMenuButton
+                tooltip="Upgrade to Pro"
+                className="h-10 gap-x-4 px-4"
+                onClick={() => checkout({ slug: 'pro' })}
+              >
+                <StarIcon size={16} />
+                <span>Upgrade to Pro</span>
+              </SidebarMenuButton>
+            </SidebarMenuItem>
+          )}
           <SidebarMenuItem>
             <SidebarMenuButton
               tooltip="Billing Portal"
               className="h-10 gap-x-4 px-4"
-              onClick={() => {}}
+              onClick={() => customer.portal()}
             >
               <CreditCardIcon size={16} />
               <span>Billing Portal</span>
@@ -147,6 +154,7 @@ const MainSidebar = () => {
                 await signOut({
                   fetchOptions: {
                     onSuccess: () => {
+                      queryClient.clear();
                       router.replace('/login');
                       router.refresh();
                     },
