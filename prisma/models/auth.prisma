@@ -1,16 +1,17 @@
 model User {
-  id            String    @id @default(dbgenerated("pg_catalog.gen_random_uuid()")) @db.Uuid
-  name          String    @db.VarChar(200)
-  email         String    @db.VarChar(255)
-  emailVerified Boolean   @default(false) @map("email_verified")
+  id            String     @id @default(dbgenerated("pg_catalog.gen_random_uuid()")) @db.Uuid
+  name          String     @db.VarChar(200)
+  email         String     @db.VarChar(255)
+  emailVerified Boolean    @default(false) @map("email_verified")
   image         String?
-  createdAt     DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
-  updatedAt     DateTime  @updatedAt @map("updated_at") @db.Timestamptz(3)
-  firstName     String    @map("first_name") @db.VarChar(100)
-  lastName      String    @map("last_name") @db.VarChar(100)
-  role          Role?     @default(USER)
+  createdAt     DateTime   @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt     DateTime   @updatedAt @map("updated_at") @db.Timestamptz(3)
+  firstName     String     @map("first_name") @db.VarChar(100)
+  lastName      String     @map("last_name") @db.VarChar(100)
+  role          Role?      @default(USER)
   sessions      Session[]
   accounts      Account[]
+  workflows     Workflow[]
 
   @@unique([email])
   @@map("users")

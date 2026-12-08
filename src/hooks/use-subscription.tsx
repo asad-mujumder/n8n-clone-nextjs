@@ -11,6 +11,7 @@ export const useSubscription = () => {
       const { data } = await customer.state();
       return data;
     },
+    enabled: !!userId,
   });
 };
 

@@ -1,6 +1,10 @@
 model Workflow {
-  id   String @id @default(dbgenerated("pg_catalog.gen_random_uuid()")) @db.Uuid
-  name String @db.VarChar(200)
+  id        String   @id @default(dbgenerated("pg_catalog.gen_random_uuid()")) @db.Uuid
+  name      String   @db.VarChar(200)
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz(3)
+  userId    String   @map("user_id") @db.Uuid
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@map("workflows")
 }
