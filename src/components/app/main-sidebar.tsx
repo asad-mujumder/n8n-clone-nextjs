@@ -62,7 +62,6 @@ const MainSidebar = () => {
     useHasActiveSubscription();
   const { open, toggleSidebar } = useSidebar();
   const isSmallScreen = useMediaQuery('(max-width: 767px)');
-  console.log(isSmallScreen);
 
   return (
     <Sidebar variant="floating" collapsible="icon">
