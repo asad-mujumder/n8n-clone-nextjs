@@ -11,7 +11,7 @@ const WorkflowHeader = ({ disabled }: { disabled?: boolean }) => {
   const { handleError, modal } = useUpgradeToProModal();
   const handleCreate = () => {
     mutate(
-      { name: 'Workflow 3' },
+      { name: 'Workflow 7' },
       {
         onSuccess: (data) => {
           router.push(`/workflows/${data.id}`);
