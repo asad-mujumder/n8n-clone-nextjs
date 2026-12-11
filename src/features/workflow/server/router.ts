@@ -1,3 +1,4 @@
+import { PAGINATION } from '@/config/constants';
 import prisma from '@/server/clients/prisma';
 import {
   createTRPCRouter,
@@ -7,11 +8,63 @@ import {
 import { z } from 'zod';
 
 export const workflowRouter = createTRPCRouter({
-  getAllWorkflows: protectedProcedure.query(({ ctx }) => {
-    return prisma.workflow.findMany({
-      where: { userId: ctx.auth.user.id },
-    });
-  }),
+  getAllWorkflows: protectedProcedure
+    .input(
+      z.object({
+        page: z.number().default(PAGINATION.DEFAULT_PAGE),
+        size: z
+          .number()
+          .max(PAGINATION.MAX_ITEMS_PER_PAGE)
+          .min(PAGINATION.MIN_ITEMS_PER_PAGE)
+          .default(PAGINATION.DEFAULT_ITEMS_PER_PAGE),
+        q: z.string().default(''),
+      })
+    )
+    .query(async ({ ctx, input }) => {
+      const { page, size, q } = input;
+      const [workflows, totalCount] = await Promise.all([
+        prisma.workflow.findMany({
+          skip: (page - 1) * size,
+          take: size,
+          where: {
+            userId: ctx.auth.user.id,
+            name: {
+              contains: q,
+              mode: 'insensitive',
+            },
+          },
+          orderBy: {
+            updatedAt: 'desc',
+          },
+        }),
+        prisma.workflow.count({
+          where: {
+            userId: ctx.auth.user.id,
+            name: {
+              contains: q,
+              mode: 'insensitive',
+            },
+          },
+        }),
+      ]);
+      const totalPages = Math.ceil(totalCount / size);
+      const hasNextPage = page < totalPages;
+      const hasPrevPage = page > 1;
+      return {
+        success: true,
+        message: 'All workflows',
+        data: {
+          workflows,
+          page,
+          size,
+          totalCount,
+          totalPages,
+          hasNextPage,
+          hasPrevPage,
+          q,
+        },
+      };
+    }),
   getWorkflow: protectedProcedure
     .input(z.object({ id: z.string() }))
     .query(({ ctx, input }) => {

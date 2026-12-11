@@ -6,11 +6,16 @@ import {
 } from '@tanstack/react-query';
 import { TRPCClientError } from '@trpc/client';
 import { toast } from 'sonner';
+import { useWorkflowsSearchParams } from './use-workflows-search-params';
 
 export const useGetAllWorkflows = () => {
   const trpc = useTRPC();
+  const [params] = useWorkflowsSearchParams();
+  const { data: response } = useSuspenseQuery(
+    trpc.workflow.getAllWorkflows.queryOptions(params)
+  );
 
-  return useSuspenseQuery(trpc.workflow.getAllWorkflows.queryOptions());
+  return response.data;
 };
 
 export const useCreateWorkflow = () => {
@@ -24,7 +29,7 @@ export const useCreateWorkflow = () => {
           position: 'top-center',
         });
         queryClient.invalidateQueries(
-          trpc.workflow.getAllWorkflows.queryOptions()
+          trpc.workflow.getAllWorkflows.queryOptions({})
         );
       },
       onError: (error) => {

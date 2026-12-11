@@ -18,8 +18,8 @@ const EntityContainer = ({
       <div className="mx-auto flex h-full w-full max-w-7xl flex-col gap-y-6">
         {header}
         <div className="flex flex-1 flex-col gap-y-4">
-          {search}
-          {children}
+          <div>{search}</div>
+          <div className="w-full flex-1">{children}</div>
         </div>
         {pagination}
       </div>
