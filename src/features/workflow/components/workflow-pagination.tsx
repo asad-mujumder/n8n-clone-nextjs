@@ -15,6 +15,13 @@ const WorkflowPagination = () => {
     }));
   };
 
+  const setSize = (size: number) => {
+    setParams((prevState) => ({
+      ...prevState,
+      size,
+    }));
+  };
+
   return (
     <EntityPagination
       page={page}
@@ -22,6 +29,7 @@ const WorkflowPagination = () => {
       totalCount={totalCount}
       totalPages={totalPages}
       setPage={setPage}
+      setSize={setSize}
       disabled={false}
     />
   );

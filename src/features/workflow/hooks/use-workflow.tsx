@@ -44,3 +44,29 @@ export const useCreateWorkflow = () => {
     })
   );
 };
+
+export const useDeleteWorkflow = () => {
+  const trpc = useTRPC();
+  const queryClient = useQueryClient();
+
+  return useMutation(
+    trpc.workflow.deleteWorkflow.mutationOptions({
+      onSuccess: (data) => {
+        toast.success(`Workflow "${data.name}" removed`, {
+          position: 'top-center',
+        });
+        queryClient.invalidateQueries(
+          trpc.workflow.getAllWorkflows.queryOptions({})
+        );
+        queryClient.invalidateQueries(
+          trpc.workflow.getWorkflow.queryOptions({ id: data.id })
+        );
+      },
+      onError: (error) => {
+        toast.error(error.message ?? 'Error deleting workflow', {
+          position: 'top-center',
+        });
+      },
+    })
+  );
+};
