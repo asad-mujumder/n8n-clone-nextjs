@@ -1,4 +1,6 @@
 import PrefetchBoundary from '@/components/app/prefetch-boundary';
+import { ErrorView } from '@/components/app/rest-entity/error-view';
+import { LoadingView } from '@/components/app/rest-entity/loading-view';
 import WorkflowConatiner from '@/features/workflow/components/workflow-container';
 import WorkflowsList from '@/features/workflow/components/workflow-list';
 import { loadWorkflowsSearchParams } from '@/features/workflow/server/load-search-params';
@@ -16,7 +18,10 @@ const WorkflowsPage = async ({ searchParams }: WorkflowsPageProps) => {
   prefetchWorkflows(sp);
   return (
     <WorkflowConatiner>
-      <PrefetchBoundary>
+      <PrefetchBoundary
+        errorFallback={<ErrorView message="Error loading workflows" />}
+        suspenseFallback={<LoadingView message="Loading workflows..." />}
+      >
         <WorkflowsList />
       </PrefetchBoundary>
     </WorkflowConatiner>

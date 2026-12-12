@@ -1,6 +1,16 @@
 'use client';
 
 import { Button } from '@/components/ui/button';
+import { Field, FieldLabel } from '@/components/ui/field';
+import {
+  Select,
+  SelectContent,
+  SelectGroup,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select';
+import { PAGINATION } from '@/config/constants';
 import { useMediaQuery } from '@/hooks/use-media-query';
 import { cn } from 'cn';
 import { ArrowLeftIcon, ArrowRightIcon, EllipsisIcon } from 'lucide-react';
@@ -11,6 +21,7 @@ type EntityPaginationProps = {
   totalCount: number;
   totalPages: number;
   setPage: (_page: number) => void;
+  setSize: (_size: number) => void;
   disabled?: boolean;
 };
 
@@ -20,6 +31,7 @@ const EntityPagination = ({
   totalCount,
   totalPages,
   setPage,
+  setSize,
   disabled,
 }: EntityPaginationProps) => {
   const isSmallScreen = useMediaQuery('(max-width: 450px)');
@@ -110,6 +122,36 @@ const EntityPagination = ({
           <ArrowRightIcon size={16} />
         </Button>
       </div>
+      <Field orientation="horizontal" className="w-fit py-2">
+        <FieldLabel htmlFor="select-rows-per-page">Rows per page</FieldLabel>
+        <Select
+          defaultValue={`${PAGINATION.DEFAULT_ITEMS_PER_PAGE}`}
+          value={`${size}`}
+          onValueChange={(v) => {
+            const n = Number(v);
+            if (
+              !isNaN(n) &&
+              n >= PAGINATION.MIN_ITEMS_PER_PAGE &&
+              n <= PAGINATION.MAX_ITEMS_PER_PAGE
+            ) {
+              setSize(n);
+            }
+          }}
+        >
+          <SelectTrigger className="w-16" id="select-rows-per-page">
+            <SelectValue />
+          </SelectTrigger>
+          <SelectContent align="start">
+            <SelectGroup>
+              {PAGINATION.ITEMS_PER_PAGE_OPTIONS.map((sizeOption, index) => (
+                <SelectItem key={index} value={`${sizeOption}`}>
+                  {sizeOption}
+                </SelectItem>
+              ))}
+            </SelectGroup>
+          </SelectContent>
+        </Select>
+      </Field>
     </div>
   );
 };
