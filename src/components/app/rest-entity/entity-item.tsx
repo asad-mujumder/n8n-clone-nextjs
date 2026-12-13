@@ -40,7 +40,7 @@ export const EntityItem = ({
   className,
 }: EntityItemProps) => {
   return (
-    <Link href={href}>
+    <Link href={href} prefetch>
       <Card
         className={cn(
           'cursor-pointer p-4 shadow-none hover:shadow',

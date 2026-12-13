@@ -67,18 +67,25 @@ export const workflowRouter = createTRPCRouter({
     }),
   getWorkflow: protectedProcedure
     .input(z.object({ id: z.string() }))
-    .query(({ ctx, input }) => {
-      return prisma.workflow.findUnique({
+    .query(async ({ ctx, input }) => {
+      const workflow = await prisma.workflow.findUniqueOrThrow({
         where: {
           id: input.id,
           userId: ctx.auth.user.id,
         },
       });
+      return {
+        success: true,
+        message: `Workflow fetched successfully`,
+        data: {
+          workflow,
+        },
+      };
     }),
   createWorkflow: premiumProcedure
     .input(
       z.object({
-        name: z.string().min(1).max(200),
+        name: z.string().trim().min(1).max(200),
       })
     )
     .mutation(({ ctx, input }) => {
@@ -93,7 +100,7 @@ export const workflowRouter = createTRPCRouter({
     .input(
       z.object({
         id: z.string(),
-        name: z.string().min(1).max(200),
+        name: z.string().trim().min(1).max(200),
       })
     )
     .mutation(({ ctx, input }) => {

@@ -4,8 +4,8 @@ import { ReactNode } from 'react';
 const AuthContainer = ({ children }: { children: ReactNode }) => {
   return (
     <div
-      className="flex min-h-svh w-full items-center justify-center bg-muted p-6
-        md:p-10"
+      className="mx-auto flex min-h-svh w-full max-w-7xl items-center
+        justify-center bg-muted p-6 md:p-10"
     >
       <div
         className="flex w-full max-w-md flex-col items-center justify-center
