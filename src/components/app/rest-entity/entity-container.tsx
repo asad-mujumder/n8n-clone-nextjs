@@ -15,7 +15,7 @@ const EntityContainer = ({
 }: EntityContainerProps) => {
   return (
     <div className="h-full w-full">
-      <div className="mx-auto flex h-full w-full max-w-7xl flex-col gap-y-6">
+      <div className="flex h-full flex-col gap-y-6">
         {header}
         <div className="flex flex-1 flex-col gap-y-4">
           <div>{search}</div>

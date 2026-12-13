@@ -5,7 +5,9 @@ const DashboardLayout = ({ children }: LayoutProps<'/'>) => {
   return (
     <SidebarProvider>
       <MainSidebar />
-      <SidebarInset>{children}</SidebarInset>
+      <SidebarInset>
+        <div className="mx-auto h-full w-full max-w-7xl">{children}</div>
+      </SidebarInset>
     </SidebarProvider>
   );
 };

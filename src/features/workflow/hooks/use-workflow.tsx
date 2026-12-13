@@ -1,3 +1,5 @@
+'use client';
+
 import { useTRPC } from '@/trpc/client';
 import {
   useMutation,
@@ -13,6 +15,16 @@ export const useGetAllWorkflows = () => {
   const [params] = useWorkflowsSearchParams();
   const { data: response } = useSuspenseQuery(
     trpc.workflow.getAllWorkflows.queryOptions(params)
+  );
+
+  return response.data;
+};
+
+export const useGetWorkflow = (id: string) => {
+  const trpc = useTRPC();
+  // const params = useWorkflowParams();
+  const { data: response } = useSuspenseQuery(
+    trpc.workflow.getWorkflow.queryOptions({ id })
   );
 
   return response.data;
@@ -37,6 +49,36 @@ export const useCreateWorkflow = () => {
           error instanceof TRPCClientError && error.data?.code == 'FORBIDDEN'
         )) {
           toast.error(`Unable to create workflow: ${error.message}`, {
+            position: 'top-center',
+          });
+        }
+      },
+    })
+  );
+};
+
+export const useUpdateWorkflowName = () => {
+  const trpc = useTRPC();
+  const queryClient = useQueryClient();
+
+  return useMutation(
+    trpc.workflow.updateWorkflowName.mutationOptions({
+      onSuccess: (data) => {
+        toast.success(`Successfully updated workflow: ${data.name}`, {
+          position: 'top-center',
+        });
+        queryClient.invalidateQueries(
+          trpc.workflow.getAllWorkflows.queryOptions({})
+        );
+        queryClient.invalidateQueries(
+          trpc.workflow.getWorkflow.queryOptions({ id: data.id })
+        );
+      },
+      onError: (error) => {
+        if (!(
+          error instanceof TRPCClientError && error.data?.code == 'FORBIDDEN'
+        )) {
+          toast.error(`Unable to update workflow: ${error.message}`, {
             position: 'top-center',
           });
         }

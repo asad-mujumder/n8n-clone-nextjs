@@ -42,7 +42,6 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
           <TooltipProvider>
             <NuqsAdapter>{children}</NuqsAdapter>
           </TooltipProvider>
-
           <Toaster />
         </TRPCReactProvider>
       </body>
